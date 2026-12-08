@@ -1,17 +1,3 @@
-#floating-icon-container {
-    position: fixed;
-    inset-inline-end: 48px;
-    inset-block-end: 24px;
-}
-
-.floating-icon {
-    background: white;
-}
-
-.floating-icon:hover {
-    box-shadow: var(--box-shadow-small);
-}
-
 .result-page {
     margin: 50px auto;
 }
