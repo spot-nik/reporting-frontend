@@ -13,12 +13,13 @@ import {
     installApp,
     updateUserInformation
 } from "./Queries/management.js";
-import {AlertBanner, AlertBannerButton, AlertBannerText, IconButton} from "monday-ui-react-core";
-import {Upgrade, Help, Forum} from "monday-ui-react-core/icons";
+import {AlertBanner, AlertBannerButton, AlertBannerText} from "monday-ui-react-core";
+import {Upgrade} from "monday-ui-react-core/icons";
 import TabsIndex from "./Components/Configuration/TabsIndex.jsx";
 import "./VibeBug.css";
 import {useQuery} from "@tanstack/react-query";
 import {getInsightsUsage} from "./Queries/reporting.js";
+import useOllieWidget from "./Hooks/useOllieWidget.js";
 
 const monday = mondaySdk();
 monday.setApiVersion(import.meta.env.VITE_MONDAY_API_VERSION);
@@ -27,7 +28,9 @@ function Reporting() {
     const [initialized, setInitialized] = useState(0); // 0 = Not initialized, 1 = Initializing, 2 = Initialized, 3 = Error
     const [result, setResult] = useState();
     const [context, setContext] = useState({});
+    const [ollieUser, setOllieUser] = useState();
     const subscription = JSON.parse(sessionStorage.getItem(STORAGE_SUBSCRIPTION_KEY));
+    useOllieWidget(ollieUser);
 
     const {
         data: subscriptionDate
@@ -166,6 +169,7 @@ function Reporting() {
             });
             throw err;
         }
+        setOllieUser({name: user.name, email: user.email});
 
         const authStatus = await checkAuthorization(user);
         if (!authStatus) return false;
@@ -250,16 +254,6 @@ function Reporting() {
                 </div>
             }
             <TabsIndex/>
-            <div id="floating-icon-container" className="horizontal-space">
-                <IconButton icon={Forum} className="floating-icon"
-                            kind={IconButton.kinds.SECONDARY}
-                            tooltipContent="Support"
-                            onClick={() => monday.execute("openLinkInTab", {url: "mailto:rnd@spot-nik.com"})}/>
-                <IconButton icon={Help} className="floating-icon"
-                            kind={IconButton.kinds.SECONDARY}
-                            tooltipContent="FAQ"
-                            onClick={() => monday.execute("openLinkInTab", {url: "https://www.spot-nik.com/how-to-use-insights"})}/>
-            </div>
         </div>
     );
 }
