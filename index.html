@@ -13,5 +13,19 @@
 <body>
 <div id="root" style="background: white;min-height:100%"></div>
 <script type="module" src="/src/main.jsx"></script>
+<script>
+  // Ollie support chat. The token comes from VITE_OLLIE_TOKEN at build time (Vite fills the %...% placeholder).
+  // If it is unset the placeholder stays literal ("%..."), so skip.
+  var ollieToken = "%VITE_OLLIE_TOKEN%";
+  if (ollieToken && ollieToken.charAt(0) !== "%") {
+    window.Ollie = window.Ollie || { q: [], identify: function () { this.q.push(arguments) } };
+    var ollie = document.createElement("script");
+    ollie.src = "https://app.ollie24.com/support/embed.js";
+    ollie.setAttribute("data-token", ollieToken);
+    ollie.setAttribute("data-identity-pending", "");
+    ollie.async = true;
+    document.body.appendChild(ollie);
+  }
+</script>
 </body>
 </html>
